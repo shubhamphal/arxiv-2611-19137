@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv261119137.qbg_shortest_path_weight_and_refl",
+    "Arxiv261119137.qbg_weight_simple_pairing_le",
+    "Arxiv261119137.lower_corner_length_positive_and_extLength",
+    "Arxiv261119137.conjecture_4_46_part1",
+    "Arxiv261119137.lower_corners_pairwise_distinct_iff",
+    "Arxiv261119137.lower_corner_iwahori_monotone",
+    "Arxiv261119137.lower_corner_iwahori_covers_of_shrunkenRegular",
+    "Arxiv261119137.lower_corner_rank_ge_two_coroot_counterexample",
+    "Arxiv261119137.conjecture_4_46_part2_iff_rank_one",
+    "Arxiv261119137.lower_corner_regular_coroot_counterexample",
+    "Arxiv261119137.upper_corner_rank_ge_two_coroot_counterexample",
+    "Arxiv261119137.conjecture_4_69_part1_iff_rank_one",
+    "Arxiv261119137.conjecture_4_69_part2_iff_rank_one"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

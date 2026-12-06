@@ -1,0 +1,213 @@
+version: "v0.4"
+
+project:
+  name: arxiv-2611-19137
+  description: >-
+    Classification-free Lean 4 formalization resolving Conjecture 4.46(1)-(2),
+    Question 1, and Conjecture 4.69(1)-(2) of Elizabeth Milicevic, Petra Schwer,
+    and Anne Thomas (Intervals in affine Bruhat order, arXiv:2611.19137) across
+    every finite irreducible reduced crystallographic root system: proves
+    shortest-path coroot-weight and reflection-product invariance and a sharp
+    simple-root pairing inequality in the quantum Bruhat graph, deduces
+    universal length positivity 1 in LP(x'_u), exact length drop l(x'_u) +
+    d(u -> u') = l(x'), and extended affine Bruhat covering chains for lower
+    corner elements at all coweights (Conjecture 4.46(1)), proves that the |W_0|
+    lower corners are pairwise distinct iff <alpha, lam'> not in {0, 1} for all
+    positive roots (Question 1), establishes universal weak Iwahori monotonicity
+    and shrunken-regular strict Iwahori covers for lower corners together with
+    the exact rank-1 characterization of unrestricted Conjecture 4.46(2) (plus
+    the regular simple-coroot failure in type A_2), and proves that Conjecture
+    4.69(1) and Conjecture 4.69(2) each hold iff the rank is 1 via simultaneous
+    coroot-lattice reversals in every rank >= 2.
+  authors:
+    - Shubham Milind Phal
+    - Gemini (Google DeepMind)
+  license: Apache-2.0
+  responsible_maintainers:
+    - Shubham Milind Phal
+
+classification:
+  arxiv:
+    - math.CO
+    - math.GR
+  msc2020:
+    - "05E10"
+    - "06A07"
+    - "14M15"
+    - "20F55"
+    - "51E24"
+
+sources:
+  - type: preprint
+    title: "Intervals in affine Bruhat order"
+    authors:
+      - Elizabeth Milicevic
+      - Petra Schwer
+      - Anne Thomas
+    id: "https://arxiv.org/abs/2611.19137"
+    location: "Section 4.4.2, p. 39 (Question 1); Section 4.4.7, p. 50 (Conjecture 4.46); Section 4.5.6, p. 59 (Conjecture 4.69)"
+    relationship: background
+    note: >-
+      Preprint arXiv:2611.19137v1 (November 14, 2026) posing Question 1 on
+      pairwise distinctness of lower corners, Conjecture 4.46(1)-(2) on lower
+      corner covering chains in extended affine Bruhat order and Iwahori order,
+      and Conjecture 4.69(1)-(2) on upper corner covering chains.
+    author_endorsement: not-contacted
+  - type: original-proof
+    title: "Affine Bruhat covering chains, quantum Bruhat weights, and corners of Iwahori intervals"
+    authors:
+      - Shubham Milind Phal
+      - Gemini (Google DeepMind)
+    location: "paper/arxiv_2611_19137.pdf"
+    relationship: other
+    note: >-
+      Companion exposition bundled at paper/arxiv_2611_19137.tex and
+      paper/arxiv_2611_19137.pdf with line-anchored correspondence to
+      Arxiv261119137.lean.
+    license: Apache-2.0
+    author_endorsement: participated
+
+status:
+  scope: complete
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - Gemini
+      framework: Google DeepMind multi-agent proving harness
+      tool_setup: >-
+        Gemini multi-agent system performing proof construction, Lean 4
+        formalization against Mathlib, kernel and axiom verification,
+        comparator checking, and AMS paper preparation.
+
+fidelity:
+  divergences: ""
+
+review:
+  status: self-assessed
+  reviewers:
+    - Shubham Milind Phal
+  notes: >-
+    Verified with zero sorry declarations, strict Mathlib standard linter
+    cleanliness, standard Lean axioms only (propext, Classical.choice,
+    Quot.sound), and independent comparator verification of all 13 exported
+    theorems against Challenge.lean.
+
+alignment:
+  namespace: Arxiv261119137
+  entrypoints:
+    - Arxiv261119137.lean
+    - Challenge.lean
+    - Solution.lean
+  definitions:
+    - lean: Arxiv261119137.IsCoweight
+      source: "paper/arxiv_2611_19137.pdf (Section 1; Section 2)"
+      note: "Arxiv261119137.lean:L56. Coweight lattice predicate Q^v requiring integral pairings with all roots."
+    - lean: Arxiv261119137.IsCorootLattice
+      source: "paper/arxiv_2611_19137.pdf (Section 1; Section 2)"
+      note: "Arxiv261119137.lean:L61. Coroot lattice predicate R^v = Z Phi^v in the dual coweight space N."
+    - lean: Arxiv261119137.IsShrunkenRegular
+      source: "paper/arxiv_2611_19137.pdf (Section 1.1, Theorem 1.3)"
+      note: "Arxiv261119137.lean:L80. Shrunken-regular predicate requiring <alpha, lam'> not in {0, 1} for every positive root alpha."
+    - lean: Arxiv261119137.IsQBGEdge
+      source: "paper/arxiv_2611_19137.pdf (Section 1, eq. (1.1))"
+      note: "Arxiv261119137.lean:L106. Directed Bruhat (weight 0) and quantum (weight alpha^v) edges of the quantum Bruhat graph QBG(Phi)."
+    - lean: Arxiv261119137.IsShortestQBGPath
+      source: "paper/arxiv_2611_19137.pdf (Section 1; Section 3)"
+      note: "Arxiv261119137.lean:L133. Shortest directed path predicate from u to v in QBG(Phi)."
+    - lean: Arxiv261119137.ExtAffineWeyl
+      source: "paper/arxiv_2611_19137.pdf (Section 1; Section 2)"
+      note: "Arxiv261119137.lean:L153. Extended affine Weyl group element t^lam w of Q^v |x W_0."
+    - lean: Arxiv261119137.extLength
+      source: "paper/arxiv_2611_19137.pdf (Section 2, eq. (2.2))"
+      note: "Arxiv261119137.lean:L208. Iwahori-Matsumoto length function on the extended affine Weyl group."
+    - lean: Arxiv261119137.ExtBruhatCovers
+      source: "paper/arxiv_2611_19137.pdf (Section 1; Section 2)"
+      note: "Arxiv261119137.lean:L259. Covering relation x <. y in extended affine Bruhat order."
+    - lean: Arxiv261119137.IsQBGPairRefl
+      source: "paper/arxiv_2611_19137.pdf (Section 1, eq. (1.2); Theorem 1.1(1))"
+      note: "Arxiv261119137.lean:L294. Shortest-path reflection product pr(u -> v) in the extended affine Weyl group."
+    - lean: Arxiv261119137.IsGate
+      source: "paper/arxiv_2611_19137.pdf (Section 1; Section 2, Lemma 2.2(1))"
+      note: "Arxiv261119137.lean:L303. Minimal-length (gate) representative predicate on the coset t^lam W_0."
+    - lean: Arxiv261119137.IsOppGate
+      source: "paper/arxiv_2611_19137.pdf (Section 1; Section 2, Lemma 2.2(1))"
+      note: "Arxiv261119137.lean:L312. Maximal-length (opposite gate) representative predicate on the coset t^lam W_0."
+    - lean: Arxiv261119137.IsGateChamber
+      source: "paper/arxiv_2611_19137.pdf (Section 1; Section 2, Lemma 2.2(2))"
+      note: "Arxiv261119137.lean:L320. Gate Weyl chamber predicate u = pi^{gate}(lam) minimizing l(u) with u^{-1} lam dominant."
+    - lean: Arxiv261119137.IwahoriCovers
+      source: "paper/arxiv_2611_19137.pdf (Section 1; Section 2, Lemma 2.2(4))"
+      note: "Arxiv261119137.lean:L337. Covering relation lam_1 <._I lam_2 in Iwahori partial order on Q^v."
+    - lean: Arxiv261119137.IsLengthPositive
+      source: "paper/arxiv_2611_19137.pdf (Section 1.1; Section 2, Lemma 2.2(3))"
+      note: "Arxiv261119137.lean:L374. Schremmer length-positivity predicate v in LP(x) on the extended affine Weyl group."
+    - lean: Arxiv261119137.IsLowerCorner
+      source: "paper/arxiv_2611_19137.pdf (Section 1, eq. (1.3))"
+      note: "Arxiv261119137.lean:L388. Lower u-corner coweight lam'_u = pr(u -> u') . lam' with respect to lam'."
+    - lean: Arxiv261119137.IsLowerCornerElem
+      source: "paper/arxiv_2611_19137.pdf (Section 1, eq. (1.3))"
+      note: "Arxiv261119137.lean:L397. Lower u-corner element x'_u = pr(u -> u') x' with respect to lam'."
+    - lean: Arxiv261119137.IsUpperCorner
+      source: "paper/arxiv_2611_19137.pdf (Section 1, eq. (1.4))"
+      note: "Arxiv261119137.lean:L406. Upper u'-corner coweight lam^{u'} = pr(u -> u')^{-1} . lam with respect to lam."
+    - lean: Arxiv261119137.IsUpperCornerElem
+      source: "paper/arxiv_2611_19137.pdf (Section 1, eq. (1.4))"
+      note: "Arxiv261119137.lean:L416. Upper u'-corner element x^{u'} = pr(u -> u')^{-1} x with respect to lam."
+  statements:
+    - lean: Arxiv261119137.qbg_shortest_path_weight_and_refl
+      source: "paper/arxiv_2611_19137.pdf (Theorem 1.1(1); Section 3.1)"
+      kind: theorem
+      note: "Arxiv261119137.lean:L8407. Unique coroot-dominance-minimal shortest-path weight wt(u -> v), reflection product pr(u -> v), and distance formula in QBG(Phi)."
+    - lean: Arxiv261119137.qbg_weight_simple_pairing_le
+      source: "paper/arxiv_2611_19137.pdf (Theorem 1.1(2), eq. (1.5); Section 3.2)"
+      kind: theorem
+      note: "Arxiv261119137.lean:L8432. Simple right-reflection weight dichotomy and sharp pairing bound <alpha_s, wt(u -> v)> <= 1_{l(v)<l(v s_s)} - 1_{wt(u s_s->v)=wt(u->v)+alpha_s^v}."
+    - lean: Arxiv261119137.lower_corner_length_positive_and_extLength
+      source: "paper/arxiv_2611_19137.pdf (Theorem 1.2(1); Section 4)"
+      kind: theorem
+      note: "Arxiv261119137.lean:L8463. Universal length positivity 1 in LP(x'_u) and exact affine length drop l(x'_u) + d(u -> u') = l(x') for all lower corner elements."
+    - lean: Arxiv261119137.conjecture_4_46_part1
+      source: "paper/arxiv_2611_19137.pdf (Theorem 1.2(2); Section 4)"
+      kind: theorem
+      note: "Arxiv261119137.lean:L8485. Unconditional proof of Conjecture 4.46(1) of arXiv:2611.19137 on extended affine Bruhat covering chains of lower corner elements."
+    - lean: Arxiv261119137.lower_corners_pairwise_distinct_iff
+      source: "paper/arxiv_2611_19137.pdf (Theorem 1.3; Section 4)"
+      kind: theorem
+      note: "Arxiv261119137.lean:L8504. Three-way equivalence characterizing pairwise distinctness of all |W_0| lower corners by shrunken-regularity, solving Question 1 of arXiv:2611.19137."
+    - lean: Arxiv261119137.lower_corner_iwahori_monotone
+      source: "paper/arxiv_2611_19137.pdf (Theorem 1.4(1); Section 5)"
+      kind: theorem
+      note: "Arxiv261119137.lean:L8619. Universal weak Iwahori monotonicity lam'_{u_0} <=_I ... <=_I lam'_{u_k} along every shortest path to pi^{opp}(lam')."
+    - lean: Arxiv261119137.lower_corner_iwahori_covers_of_shrunkenRegular
+      source: "paper/arxiv_2611_19137.pdf (Theorem 1.4(2); Section 5)"
+      kind: theorem
+      note: "Arxiv261119137.lean:L8637. Opposite-gate preservation and strict Iwahori covering chains for lower corners of all shrunken-regular coweights."
+    - lean: Arxiv261119137.lower_corner_rank_ge_two_coroot_counterexample
+      source: "paper/arxiv_2611_19137.pdf (Theorem 1.4(3); Section 5)"
+      kind: theorem
+      note: "Arxiv261119137.lean:L8673. Universal rank >= 2 coroot-lattice counterexample to Conjecture 4.46(2) exhibiting a two-step strict Iwahori jump along a single shortest-path edge."
+    - lean: Arxiv261119137.conjecture_4_46_part2_iff_rank_one
+      source: "paper/arxiv_2611_19137.pdf (Theorem 1.4(3); Section 5)"
+      kind: theorem
+      note: "Arxiv261119137.lean:L8690. Exact characterization showing Conjecture 4.46(2) of arXiv:2611.19137 holds for all coweights iff |Delta| = 1."
+    - lean: Arxiv261119137.lower_corner_regular_coroot_counterexample
+      source: "paper/arxiv_2611_19137.pdf (Theorem 1.4(4), Table 1; Section 5)"
+      kind: theorem
+      note: "Arxiv261119137.lean:L8715. Type A_2 regular simple-coroot counterexample lam' = alpha_s^v avoiding all 0-walls yet violating Conjecture 4.46(2) via 0 <._I alpha_s^v + alpha_t^v <._I alpha_s^v."
+    - lean: Arxiv261119137.upper_corner_rank_ge_two_coroot_counterexample
+      source: "paper/arxiv_2611_19137.pdf (Theorem 1.5(3); Section 5)"
+      kind: theorem
+      note: "Arxiv261119137.lean:L8742. Universal rank >= 2 coroot-lattice counterexample simultaneously refuting Conjecture 4.69(1) and Conjecture 4.69(2) with reversed Bruhat and Iwahori covers."
+    - lean: Arxiv261119137.conjecture_4_69_part1_iff_rank_one
+      source: "paper/arxiv_2611_19137.pdf (Theorem 1.5(1); Section 5)"
+      kind: theorem
+      note: "Arxiv261119137.lean:L8760. Exact characterization showing Conjecture 4.69(1) of arXiv:2611.19137 holds for all coweights iff |Delta| = 1."
+    - lean: Arxiv261119137.conjecture_4_69_part2_iff_rank_one
+      source: "paper/arxiv_2611_19137.pdf (Theorem 1.5(2); Section 5)"
+      kind: theorem
+      note: "Arxiv261119137.lean:L8778. Exact characterization showing Conjecture 4.69(2) of arXiv:2611.19137 holds for all coweights iff |Delta| = 1."
